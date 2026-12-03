@@ -1,18 +1,5 @@
-/**
- * ============================================================================
- * SCANGUARD AI - API BRIDGE & GAS CONNECTOR (api.js)
- * ============================================================================
- * Connects the Frontend (HTML/CSS/JS) to Google Apps Script (GAS) Web App Backend.
- * 
- * INSTRUCTIONS FOR DEPLOYMENT:
- * 1. Open Google Apps Script (script.google.com) and paste the code from gas/Code.gs
- * 2. Deploy as Web App (Execute as: Me, Who has access: Anyone)
- * 3. Copy your Web App URL and paste it below into `GAS_DEPLOY_URL`.
- * ============================================================================
- */
 
-// >>>>> PASTE YOUR DEPLOYED GOOGLE APPS SCRIPT WEB APP URL HERE <<<<<
-const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbxPtSNpJxFE1hvnr97bt4HgyQ-2HOqyhpYi5Pg30kWmozylDu-OcxM93npGwHHhqCJb/exec";
+const DEFAULT_GAS_URL = "https://script.google.com/macros/s/AKfycbzKq_qa_x6Hb-v4rkfu4HfSfLIp5aC2zRMs_1KQTCG-PKM9HmLnbTJO2LNrSc9AJ9iG/exec";
 
 const API = (function () {
   const STORAGE_KEY_GAS_URL = "scanguard_gas_url";
@@ -22,7 +9,7 @@ const API = (function () {
   const STORAGE_KEY_LOCAL_USERS = "scanguard_local_users";
   const STORAGE_KEY_LOCAL_OTPS = "scanguard_local_otps";
 
-  // Get active GAS URL (from localStorage if overridden, otherwise DEFAULT_GAS_URL)
+
   function getGasUrl() {
     return localStorage.getItem(STORAGE_KEY_GAS_URL) || DEFAULT_GAS_URL;
   }
@@ -82,7 +69,13 @@ const API = (function () {
       const result = await response.json();
       return result;
     } catch (err) {
-      console.warn(`[ScanGuard] GAS request failed (${err.message}). Falling back to Local AI engine.`);
+      console.warn(`[ScanGuard] GAS request failed (${err.message}).`);
+      if (action === "get_admin_data") {
+        return {
+          success: false,
+          error: "Admin data could not be loaded from Google Apps Script. Check the Web App deployment permissions and URL, then reload."
+        };
+      }
       // If network fails or CORS occurs, use fallback so UI never breaks
       const fallbackResult = await handleLocalFallback(action, payload.data);
       fallbackResult._networkError = err.message;
