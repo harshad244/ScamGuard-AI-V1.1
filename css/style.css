@@ -281,8 +281,49 @@ body {
 
 .cursor-pointer { cursor: pointer; }
 
+.database-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1090;
+  display: grid;
+  place-items: center;
+  background: rgba(248, 250, 252, 0.64);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.database-loading-content {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: 1.5rem 2rem;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-lg);
+  color: var(--dark);
+}
+
+.google-loading-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(#4285f4 0 25%, #ea4335 25% 50%, #fbbc05 50% 75%, #34a853 75% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation: googleLoadingSpin 0.9s linear infinite;
+}
+
+@keyframes googleLoadingSpin {
+  to { transform: rotate(360deg); }
+}
+
 /* Responsive tweaks */
 @media (max-width: 768px) {
   .scanner-card { padding: 1.25rem; }
   .kpi-stat-number { font-size: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .google-loading-spinner { animation-duration: 2.5s; }
 }
